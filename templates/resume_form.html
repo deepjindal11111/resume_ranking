@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">📝 Create Resume</h2>
+
+<div class="row">
+
+<!-- LEFT SIDE FORM -->
+
+<div class="col-md-6">
+
+<div class="card shadow p-4">
+
+<form method="POST">
+
+<div class="mb-3">
+<label class="form-label">Full Name</label>
+<input type="text" name="full_name" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Objective</label>
+<textarea name="objective" class="form-control" rows="2"></textarea>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Skills</label>
+<textarea name="skills" class="form-control" rows="2"></textarea>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Projects</label>
+<textarea name="projects" class="form-control" rows="2"></textarea>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Experience</label>
+<textarea name="experience" class="form-control" rows="2"></textarea>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Education</label>
+<textarea name="education" class="form-control" rows="2"></textarea>
+</div>
+
+<h5 class="mt-3">Select Template</h5>
+
+<div class="row">
+
+<div class="col-md-4">
+<label>
+<input type="radio" name="template" value="1" required>
+<img src="{{ url_for('static', filename='template1.png') }}" class="img-fluid border">
+</label>
+</div>
+
+<div class="col-md-4">
+<label>
+<input type="radio" name="template" value="2">
+<img src="{{ url_for('static', filename='template2.png') }}" class="img-fluid border">
+</label>
+</div>
+
+<div class="col-md-4">
+<label>
+<input type="radio" name="template" value="3">
+<img src="{{ url_for('static', filename='template3.png') }}" class="img-fluid border">
+</label>
+</div>
+
+</div>
+
+<br>
+
+<h5>🎨 Theme Color</h5>
+
+<button type="button" onclick="setTheme('#2c3e50')" class="btn btn-dark btn-sm">Dark</button>
+<button type="button" onclick="setTheme('#3498db')" class="btn btn-primary btn-sm">Blue</button>
+<button type="button" onclick="setTheme('#27ae60')" class="btn btn-success btn-sm">Green</button>
+<button type="button" onclick="setTheme('#8e44ad')" class="btn btn-secondary btn-sm">Purple</button>
+
+<br><br>
+
+<button type="button" onclick="generateAI()" class="btn btn-warning w-100">
+🤖 Generate AI Objective
+</button>
+
+<br><br>
+
+<button class="btn btn-primary w-100">
+💾 Save Resume
+</button>
+
+</form>
+
+</div>
+
+<!-- AI Suggestions -->
+
+<div class="card shadow mt-4 p-3">
+
+<h5>🤖 ATS Improvement Tips</h5>
+
+<ul>
+<li>Add technical skills like Python, SQL</li>
+<li>Mention at least one project</li>
+<li>Include teamwork or collaboration</li>
+</ul>
+
+</div>
+
+<!-- Drag Sections -->
+
+<div class="card shadow mt-4 p-3">
+
+<h5>📦 Drag Sections</h5>
+
+<div id="resumeSections">
+<div class="section" draggable="true">Skills</div>
+<div class="section" draggable="true">Projects</div>
+<div class="section" draggable="true">Experience</div>
+<div class="section" draggable="true">Education</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE LIVE PREVIEW -->
+
+<div class="col-md-6">
+
+<div class="card shadow p-4">
+
+<h4 class="text-center mb-3">👀 Live Resume Preview</h4>
+
+<hr>
+
+<div id="preview" contenteditable="true" style="border:1px solid #ccc;padding:20px">
+
+<h3 id="pname">Your Name</h3>
+
+<p><b>Objective:</b> <span id="pobjective"></span></p>
+<p><b>Skills:</b> <span id="pskills"></span></p>
+<p><b>Projects:</b> <span id="pprojects"></span></p>
+<p><b>Experience:</b> <span id="pexperience"></span></p>
+<p><b>Education:</b> <span id="peducation"></span></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+.section{
+padding:10px;
+border:1px solid #ccc;
+margin:5px;
+cursor:move;
+background:#f8f9fa;
+}
+
+.dragging{
+opacity:0.5;
+}
+</style>
+
+<script>
+
+let inputs = document.querySelectorAll("textarea,input")
+
+inputs.forEach(input => {
+
+input.addEventListener("keyup", function(){
+
+document.getElementById("pname").innerText =
+document.querySelector("input[name=full_name]").value
+
+document.getElementById("pobjective").innerText =
+document.querySelector("textarea[name=objective]").value
+
+document.getElementById("pskills").innerText =
+document.querySelector("textarea[name=skills]").value
+
+document.getElementById("pprojects").innerText =
+document.querySelector("textarea[name=projects]").value
+
+document.getElementById("pexperience").innerText =
+document.querySelector("textarea[name=experience]").value
+
+document.getElementById("peducation").innerText =
+document.querySelector("textarea[name=education]").value
+
+})
+
+})
+
+function setTheme(color){
+document.getElementById("preview").style.color=color
+}
+
+function generateAI(){
+
+fetch("/ai_generate",{
+method:"POST",
+headers:{"Content-Type":"application/x-www-form-urlencoded"},
+body:"skill="+document.querySelector("textarea[name=skills]").value
+})
+.then(res=>res.json())
+.then(data=>{
+document.querySelector("textarea[name=objective]").value=data.result
+})
+
+}
+
+let sections=document.querySelectorAll(".section")
+
+sections.forEach(sec=>{
+
+sec.addEventListener("dragstart",()=>{
+sec.classList.add("dragging")
+})
+
+sec.addEventListener("dragend",()=>{
+sec.classList.remove("dragging")
+})
+
+})
+
+</script>
+
+{% endblock %}

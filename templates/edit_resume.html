@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Resume</h2>
+
+<form method="POST">
+<input name="full_name" class="form-control mb-2" value="{{ resume.full_name }}">
+<textarea name="skills" class="form-control mb-2">{{ resume.skills }}</textarea>
+<textarea name="experience" class="form-control mb-2">{{ resume.experience }}</textarea>
+<textarea name="education" class="form-control mb-2">{{ resume.education }}</textarea>
+
+<button class="btn btn-primary">Update</button>
+</form>
+{% endblock %}

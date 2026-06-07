@@ -1,0 +1,73 @@
+Proper Project Title
+
+✅ Complete System Design
+
+✅ Database Structure
+
+✅ Flask Project Structure
+
+✅ Full Working Code (Step-by-step)
+
+✅ ATS Ranking Logic
+
+✅ PDF Generation
+
+✅ Leaderboard System
+
+✅ Documentation (Major Project Format)
+
+✅ Progress Report Format
+
+✅ GoDaddy Hosting Guide
+
+==========================================================
+Project Features
+============================
+
+1.User Registration & Login
+
+2.Resume Builder Form
+
+3.Resume Preview
+
+4.PDF Download
+
+5.ATS Score Calculation
+
+6.Resume Ranking System
+
+7.Leaderboard (Top Scored Resumes)
+
+8.Admin Panel (Optional Advanced)
+
+9.Database Storage
+
+10.Responsive UI
+================================================
+🛠 Technology Stack
+========================================
+Backend: Python Flask
+
+Frontend: HTML, CSS, Bootstrap
+
+Database: SQLite (development) / MySQL (hosting)
+
+PDF: ReportLab
+
+Hosting: GoDaddy cPanel
+
+
+
+
+==========================================
+Features jo banenge:
+
+👨‍💼 Admin Panel (sab users dekh sakta hai)
+
+📄 Old Resume PDF Upload
+
+🎥 Video Resume Upload
+
+🎧 Audio Resume Upload
+
+🌐 Portfolio Page for User

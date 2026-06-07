@@ -1,0 +1,21 @@
+<h2>User Profile</h2>
+
+<p>Email: {{user.email}}</p>
+
+<h3>User Resumes</h3>
+
+{% for r in resumes %}
+
+<div class="card p-3 mb-3">
+
+<h4>{{r.full_name}}</h4>
+
+<p>ATS Score: {{r.ats_score}}</p>
+
+<a href="/preview/{{r.id}}" class="btn btn-primary">
+View Resume
+</a>
+
+</div>
+
+{% endfor %}

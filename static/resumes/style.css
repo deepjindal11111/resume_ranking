@@ -1,0 +1,60 @@
+body{
+margin:0;
+padding:0;
+font-family:Arial, sans-serif;
+}
+
+/* HERO SECTION */
+
+.hero-section{
+background:linear-gradient(135deg,#4b2c82,#b43a77);
+animation:gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+/* TITLE */
+
+.hero-title{
+font-size:60px;
+font-weight:bold;
+}
+
+/* SUBTITLE */
+
+.hero-subtitle{
+font-size:20px;
+margin-top:15px;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+margin-top:30px;
+}
+
+.hero-buttons .btn{
+padding:12px 25px;
+font-size:18px;
+border-radius:30px;
+margin:10px;
+}
+
+/* DARK MODE */
+
+.dark-mode{
+background:#121212;
+color:white;
+}
+.star-rating{
+font-size:30px;
+cursor:pointer;
+color:gray;
+}
+
+.star-rating .star.active{
+color:gold;
+}

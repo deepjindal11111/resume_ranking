@@ -1,0 +1,198 @@
+resume_builder/
+│
+├── app.py
+├── requirements.txt
+├── database.db
+│
+├── templates/
+│   ├── index.html
+│   ├── register.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── resume_form.html
+│   ├── leaderboard.html
+│
+├── static/
+│   ├── style.css
+│
+└── utils/
+    ├── ats.py
+    ├── pdf_generator.py
+=============================================================
+Major Project Documentation Structure
+1. Introduction
+
+Resume shortlisting automation problem
+
+2. Problem Statement
+
+Students don't know ATS scoring system.
+
+3. Objective
+
+Build Resume
+
+Calculate ATS
+
+Rank resumes
+
+4. System Architecture
+
+Frontend → Flask Backend → Database → PDF Generator → Ranking System
+
+5. Database Design
+
+User Table:
+
+id
+
+username
+
+email
+
+password
+
+ats_score
+
+6. Algorithm
+
+ATS Calculation:
+
+Keyword Matching
+
+Experience Weightage
+
+Score Aggregation
+
+7. Result
+
+Resume Generated
+
+Score Calculated
+
+Ranked in Leaderboard
+
+8. Future Scope
+
+AI-based resume suggestions
+
+NLP keyword extraction
+
+Company-specific ATS analysis
+
+📊 Progress Report Format
+Phase 1 – Requirement Analysis
+
+Finalized project topic
+
+Selected Flask framework
+
+Phase 2 – Design
+
+Created database schema
+
+Designed UI wireframes
+
+Phase 3 – Development
+
+Login system completed
+
+Resume form integrated
+
+ATS logic implemented
+
+PDF generation done
+
+Phase 4 – Testing
+
+Tested login validation
+
+Checked PDF download
+
+Verified ranking system
+
+Phase 5 – Deployment
+
+Uploaded to GoDaddy cPanel
+
+Configured MySQL database
+
+Linked domain
+=======================================================
+Progress Report Format
+Phase 1 – Requirement Analysis
+
+Finalized project topic
+
+Selected Flask framework
+
+Phase 2 – Design
+
+Created database schema
+
+Designed UI wireframes
+
+Phase 3 – Development
+
+Login system completed
+
+Resume form integrated
+
+ATS logic implemented
+
+PDF generation done
+
+Phase 4 – Testing
+
+Tested login validation
+
+Checked PDF download
+
+Verified ranking system
+
+Phase 5 – Deployment
+
+Uploaded to GoDaddy cPanel
+
+Configured MySQL database
+
+Linked domain
+
+🌐 GoDaddy Hosting Steps
+
+Open cPanel
+
+Create MySQL Database
+
+Upload project via File Manager
+
+Set up Python App
+
+Install requirements
+
+Change DB URI to MySQL
+
+Restart Application
+
+🚀 Extra Advanced Features (For Higher Marks)
+
+Password Hashing (bcrypt)
+
+Profile photo upload
+
+Resume Templates selection
+
+AI suggestions
+
+Admin dashboard
+
+Resume analytics graph
+
+🎯 Final Output
+
+Ye project easily:
+
+MCA Final Year
+
+Ke liye suitable hai 💯
+

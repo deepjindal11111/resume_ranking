@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+
+<h2 class="mb-4 text-center">📊 My Resume Dashboard</h2>
+
+<!-- SEARCH BAR -->
+
+<div class="row mb-4">
+<div class="col-md-6 mx-auto">
+<input type="text" id="searchInput" class="form-control"
+placeholder="🔍 Search Resume by Name">
+</div>
+</div>
+
+
+<!-- STATS CARDS -->
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+<div class="card shadow text-center p-4">
+<h5>Total Resumes</h5>
+<h2 class="text-primary">{{ resumes|length }}</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow text-center p-4">
+<h5>Best ATS Score</h5>
+
+{% if resumes %}
+<h2 class="text-success">
+{{ resumes|max(attribute='ats_score')|attr("ats_score") }}%
+</h2>
+{% else %}
+<h2>0%</h2>
+{% endif %}
+
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow text-center p-4">
+<h5>Create New Resume</h5>
+<a href="/create_resume" class="btn btn-warning mt-2">
+➕ Create Resume
+</a>
+</div>
+</div>
+
+</div>
+
+
+<!-- ATS CHART -->
+
+<div class="card shadow mb-5 p-4">
+
+<h5 class="text-center mb-3">📈 ATS Score Chart</h5>
+
+<canvas id="atsChart"></canvas>
+
+</div>
+
+
+<!-- RESUME CARDS -->
+
+<div class="row" id="resumeContainer">
+
+{% for resume in resumes %}
+
+<div class="col-md-6 mb-4 resume-card">
+
+<div class="card shadow-lg">
+
+<div class="card-body">
+
+<h5 class="card-title resume-name">{{ resume.full_name }}</h5>
+
+<p class="text-muted">
+ATS Score: <b>{{ resume.ats_score }}%</b>
+</p>
+
+<!-- PROGRESS BAR -->
+
+<div class="progress mb-3">
+
+<div class="progress-bar bg-success"
+style="width: {{ resume.ats_score }}%">
+
+{{ resume.ats_score }}%
+
+</div>
+
+</div>
+<div class="card p-3 mb-3">
+
+<h5>{{ resume.full_name }}</h5>
+
+<p>ATS Score</p>
+
+<div class="progress">
+
+<div class="progress-bar bg-success"
+role="progressbar"
+style="width: {{ resume.ats_score }}%;">
+
+{{ resume.ats_score }}%
+
+</div>
+
+</div>
+
+<br>
+
+<a href="/preview/{{resume.id}}" class="btn btn-primary btn-sm">Preview</a>
+<a href="/download/{{resume.id}}" class="btn btn-success btn-sm">Download PDF</a>
+
+</div>
+<!-- ACTION BUTTONS -->
+
+<div class="d-flex gap-2 flex-wrap">
+
+<a href="/preview/{{resume.id}}" class="btn btn-info btn-sm">
+👁 Preview
+</a>
+
+<a href="/edit/{{resume.id}}" class="btn btn-warning btn-sm">
+✏ Edit
+</a>
+
+<a href="/delete/{{resume.id}}" class="btn btn-danger btn-sm">
+🗑 Delete
+</a>
+
+<a href="/download/{{resume.id}}" class="btn btn-success btn-sm">
+⬇ PDF
+</a>
+
+<a href="/public/{{resume.id}}" class="btn btn-secondary btn-sm">
+🌍 Public Link
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+
+<!-- SEARCH SCRIPT -->
+
+<script>
+
+document.getElementById("searchInput").addEventListener("keyup", function(){
+
+let value = this.value.toLowerCase()
+
+document.querySelectorAll(".resume-card").forEach(function(card){
+
+let name = card.querySelector(".resume-name").innerText.toLowerCase()
+
+if(name.includes(value)){
+card.style.display = "block"
+}else{
+card.style.display = "none"
+}
+
+})
+
+})
+
+</script>
+
+
+<!-- CHART SCRIPT -->
+<canvas id="atsChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+var scores = [
+{% for r in resumes %}
+{{ r.ats_score }},
+{% endfor %}
+];
+
+var ctx = document.getElementById('atsChart');
+
+new Chart(ctx, {
+type: 'bar',
+data: {
+labels: [
+{% for r in resumes %}
+"{{ r.full_name }}",
+{% endfor %}
+],
+datasets: [{
+label: 'ATS Score',
+data: scores
+}]
+}
+});
+
+</script>
+
+{% endblock %}
